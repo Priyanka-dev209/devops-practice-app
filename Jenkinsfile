@@ -9,9 +9,15 @@ pipeline {
             }
         }
 
+        stage('Verify Workspace') {
+            steps {
+                bat 'type index.html'
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t devops-practice:v1 .'
+                bat 'docker build --no-cache -t devops-practice:v1 .'
             }
         }
 
